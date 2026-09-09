@@ -76,7 +76,14 @@ class NeutronPluginOptions(base_section.BaseSection):
 
     @property
     def l3_agent_mode(self):
-        pass
+        if self.tf_enabled():
+            return
+        neutron_backend = self.get_spec_item("features.neutron.backend", "ml2")
+        if neutron_backend == "ml2/ovn":
+            return
+        return self.get_values_item(
+            "neutron", "conf.l3_agent.DEFAULT.agent_mode", "legacy"
+        )
 
     @property
     def max_mtu(self):
