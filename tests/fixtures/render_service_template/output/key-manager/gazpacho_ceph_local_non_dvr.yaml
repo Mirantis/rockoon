@@ -27,8 +27,8 @@ spec:
             driver: messagingv2
             topics: notifications,stacklight_notifications
           oslo_policy:
-            enforce_new_defaults: false
-            enforce_scope: false
+            enforce_new_defaults: true
+            enforce_scope: true
           secretstore:
             enable_multiple_secret_stores: true
             stores_lookup_suffix: software, vault

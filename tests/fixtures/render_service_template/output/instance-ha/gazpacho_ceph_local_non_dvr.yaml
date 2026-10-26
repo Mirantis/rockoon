@@ -22,8 +22,8 @@ spec:
             memcache_security_strategy: ENCRYPT
             service_type: instance-ha
           oslo_policy:
-            enforce_new_defaults: false
-            enforce_scope: false
+            enforce_new_defaults: true
+            enforce_scope: true
           host_failure:
             evacuate_all_instances: false
             ignore_instances_in_error_state: true
