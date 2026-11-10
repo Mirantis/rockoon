@@ -59,6 +59,7 @@ spec:
             level: INFO
         manila:
           DEFAULT:
+            default_share_type: cephfs
             enabled_share_protocols: CEPHFS
           keystone_authtoken:
             memcache_security_strategy: ENCRYPT
