@@ -31,6 +31,7 @@ OSVer = constants.OpenStackVersion
 ENV = jinja2.Environment(
     loader=jinja2.PackageLoader(__name__.split(".")[0]),
     extensions=["jinja2.ext.do", "jinja2.ext.loopcontrols"],
+    undefined=jinja2.ChainableUndefined,
 )
 LOG.debug(f"found templates {ENV.list_templates()}")
 
