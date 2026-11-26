@@ -112,7 +112,7 @@ services:
               # uwsgi instead of eventlet, and uwsgi workers can't interleave
               # requests the way eventlet greenthreads did, so healthcheck
               # probes were failing under load with fewer workers.
-              workers: 3
+              workers: 5
             database:
               max_pool_size: 10
               max_retries: -1
