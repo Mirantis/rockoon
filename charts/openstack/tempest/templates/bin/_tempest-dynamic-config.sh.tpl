@@ -23,7 +23,7 @@ TEMPEST_CONF="/etc/tempest/tempest.conf"
 source /tmp/functions.sh
 
 {{- if not .Values.conf.tempest.load_balancer.test_server_path }}
-lb_test_server_path=$(python -c "import pkg_resources; print(pkg_resources.resource_filename('octavia_tempest_plugin.contrib.test_server', 'test_server.bin'))" || /bin/true)
+lb_test_server_path=$(python -c "import os, octavia_tempest_plugin.contrib.test_server as m; print(os.path.join(os.path.dirname(m.__file__), 'test_server.bin'))" || /bin/true)
 if [[ -n $lb_test_server_path ]]; then
 iniset $TEMPEST_CONF load_balancer test_server_path $lb_test_server_path
 fi
