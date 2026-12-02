@@ -21,6 +21,7 @@
 {%- endif %}
 {%- set stacklight_enabled = spec.get('features', {}).get('stacklight', {}).get('enabled', False) %}
 {%- set ovn_enabled = spec.features.neutron.get('backend', 'ml2') == 'ml2/ovn'%}
+{%- set neutron_dvr = spec.features.neutron.dvr.enabled | default(False) %}
 {%- set notification_topics = ['notifications'] %}
 {%- do notification_topics.append('stacklight_notifications') if stacklight_enabled %}
 {%- set external_notifications_enabled = spec.get('features', {}).get('messaging', {}).get('notifications', {}).get('external', {}).get('enabled', False) %}
@@ -245,7 +246,7 @@ spec:
   {%- endif %}
             jobboard_expiration_time: 90
 {%- endif %}
-{%- if not tungstenfabric_enabled and (ovn_enabled or not spec.get('features', {}).get('neutron', {}).get('dvr', {}).get('enabled', False)) %}
+{%- if not (tungstenfabric_enabled or spec.preset == 'condensed') and (ovn_enabled or not neutron_dvr) %}
           controller_worker:
             loadbalancer_topology: "ACTIVE_STANDBY"
 {%- endif %}
