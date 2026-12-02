@@ -28,6 +28,8 @@ spec:
           logger_manila:
             level: INFO
         manila:
+          DEFAULT:
+            default_share_type: default
           keystone_authtoken:
             memcache_security_strategy: ENCRYPT
             memcache_secret_key: JinzIdQzLdIslgxu

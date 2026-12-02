@@ -148,8 +148,9 @@ spec:
           01-controller-default.yaml: {{ service_policy }}
           02-custom.yaml: {{ spec.get("features", {}).get("policies", {}).get("manila", {}) }}
         manila:
-{%- if is_ceph_enabled %}
           DEFAULT:
+            default_share_type: {{ spec.features.manila.share.default_share_type | default("default") }}
+{%- if is_ceph_enabled %}
             enabled_share_protocols: CEPHFS
 {%- endif %}
           keystone_authtoken:

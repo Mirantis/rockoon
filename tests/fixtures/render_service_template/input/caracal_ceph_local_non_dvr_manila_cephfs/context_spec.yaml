@@ -92,6 +92,7 @@ features:
     live_migration_interface: ens3
   manila:
     share:
+      default_share_type: cephfs
       backends:
         cephfs:
           values:

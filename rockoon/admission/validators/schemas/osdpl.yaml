@@ -1812,6 +1812,11 @@ properties:
             type: object
             additionalProperties: false
             properties:
+              default_share_type:
+                type: string
+                description: |
+                  Name of the share type to set as default share type to use.
+                  default: default
               backends:
                 type: object
                 description: |
