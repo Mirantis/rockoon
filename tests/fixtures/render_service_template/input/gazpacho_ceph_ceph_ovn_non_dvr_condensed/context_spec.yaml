@@ -96,6 +96,7 @@ features:
   - coordination
   - key-manager
   - instance-ha
+  - load-balancer
   ssl:
     public_endpoints:
       api_cert: "TEST CRT"
