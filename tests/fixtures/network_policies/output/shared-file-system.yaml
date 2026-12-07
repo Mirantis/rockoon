@@ -34,6 +34,10 @@ shared-file-system:manila:Deployment:manila-api:
         component: bootstrap
   - podSelector:
       matchLabels:
+        application: skyline
+        component: server
+  - podSelector:
+      matchLabels:
         application: tempest
         component: run-tests
   ports:
