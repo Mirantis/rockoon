@@ -14,7 +14,11 @@ class CertificatesCollectorFunctionalTestCase(
         self.assertIsNotNone(self.metric)
 
     def test_mandatory_samples(self):
-        for identifier in ["keystone_public", "octavia_amphora_ca"]:
+        metric_list = ["keystone_public"]
+        if self.is_service_enabled("octavia"):
+            metric_list.append("octavia_amphora_ca")
+
+        for identifier in metric_list:
             labels = {"identifier": identifier}
             samples = self.filter_metric_samples(self.metric, labels)
             self.assertEqual(1, len(samples))

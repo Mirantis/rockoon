@@ -1,4 +1,5 @@
 import pytest
+import unittest
 
 from rockoon.tests.functional.exporter import base
 from rockoon.exporter import constants
@@ -6,6 +7,12 @@ from rockoon.exporter import constants
 
 @pytest.mark.xdist_group("exporter-compute-network")
 class OctaviaCollectorFunctionalTestCase(base.BaseFunctionalExporterTestCase):
+
+    def setUp(self):
+        super().setUp()
+        if not self.is_service_enabled("octavia"):
+            raise unittest.SkipTest("Octavia service is not enabled")
+
     known_metrics = {
         "osdpl_octavia_loadbalancers": {"labels": []},
     }
