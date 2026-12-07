@@ -1,6 +1,7 @@
 #apiVersion: lcm.mirantis.com/v1alpha1
 #kind: HelmBundle
 {%- set region_name = spec.get('region_name', 'RegionOne') %}
+{%- set federation_enabled = federation.openid.enabled | default(False) %}
 
 spec:
   releases:
@@ -108,4 +109,12 @@ spec:
             base_domains:
             - service
             interface_type: internal
+{%- if federation_enabled %}
+            keystone_url: https://keystone.{{ spec.public_domain_name }}/v3
+            sso_enabled: true
+            sso_protocols:
+              - mapped
+            sso_region: {{ region_name }}
+{%- else %}
             sso_enabled: false
+{%- endif %}

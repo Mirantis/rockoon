@@ -4,6 +4,7 @@
 {%- set service = 'keystone' %}
 {%- set keystone_domain_specific_config = spec.get('features', {}).get('keystone', {}).get('domain_specific_configuration', {}) %}
 {%- set stacklight_enabled = spec.get('features', {}).get('stacklight', {}).get('enabled', False) %}
+{%- set skyline_enabled = 'skyline' in spec.features.get('services', []) %}
 {%- set notification_topics = ['notifications'] %}
 {%- do notification_topics.append('stacklight_notifications') if stacklight_enabled %}
 {%- set external_notifications_enabled = spec.get('features', {}).get('messaging', {}).get('notifications', {}).get('external', {}).get('enabled', False) %}
@@ -169,6 +170,9 @@ spec:
               type: multistring
               values:
                 - "https://horizon.{{ spec.public_domain_name }}/auth/websso/"
+{%- if skyline_enabled %}
+                - "https://skyline.{{ spec.public_domain_name }}/api/openstack/skyline/api/v1/websso"
+{%- endif %}
             remote_id_attribute: HTTP_OIDC_ISS
           mapped:
             remote_id_attribute: HTTP_OIDC_ISS
