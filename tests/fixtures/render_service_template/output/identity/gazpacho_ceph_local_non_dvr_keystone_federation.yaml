@@ -1,0 +1,389 @@
+spec:
+  releases:
+  - name: openstack-keystone
+    chart: keystone
+    values:
+      images:
+        tags:
+          keystone_domain_manage: keystone-domain-manage:latest
+          keystone_federations_create: keystone-federations-create:latest
+          db_drop: db-drop:latest
+          image_repo_sync: image-repo-sync:latest
+          db_init: db-init:latest
+          keystone_api: keystone-api:latest
+          keystone_credential_cleanup: keystone-credential-cleanup:latest
+          dep_check: dep-check:latest
+          keystone_credential_rotate: keystone-credential-rotate:latest
+          keystone_fernet_rotate: keystone-fernet-rotate:latest
+          ks_user: ks-user:latest
+          keystone_fernet_setup: keystone-fernet-setup:latest
+          bootstrap: bootstrap:latest
+          keystone_credential_setup: keystone-credential-setup:latest
+          keystone_db_sync: keystone-db-sync:latest
+          keystone_db_sync_expand: keystone-db-sync-expand:latest
+          keystone_db_sync_migrate: keystone-db-sync-migrate:latest
+          keystone_db_sync_contract: keystone-db-sync-contract:latest
+          keystone_client: keystone-client:latest
+          keystone_init_secrets: keystone-init-secrets:latest
+          rabbit_init: rabbit-init:latest
+          test: test:latest
+      dependencies:
+        static:
+          db_init:
+            jobs:
+              - openstack-mariadb-cluster-wait
+      network:
+        api:
+          http_route:
+            policies:
+              backend_traffic:
+                requestBuffer:
+                  limit: 114688
+            rule:
+              sessionPersistence:
+                absoluteTimeout: 1800s
+                sessionName: os-keycloak-sso
+                type: Cookie
+                cookieConfig:
+                  lifetimeType: Permanent
+          ingress:
+            annotations:
+              nginx.ingress.kubernetes.io/proxy-body-size: "114688"
+              nginx.ingress.kubernetes.io/affinity: cookie
+              nginx.ingress.kubernetes.io/session-cookie-expires: "1800"
+              nginx.ingress.kubernetes.io/session-cookie-max-age: "1800"
+              nginx.ingress.kubernetes.io/session-cookie-name: os-keycloak-sso
+      objects:
+        secret_credentials_keys:
+          secret: keystone-credential-data
+        secret_fernet_keys:
+          secret: keystone-fernet-data
+      jobs:
+        fernet_rotate:
+          cron: "0 */12 * * *"  # once per 12h
+      conf:
+        policy.d:
+          01-controller-default.yaml: {'identity_rule1': 'identity_value1'}
+          02-custom.yaml: {}
+        ks_federations:
+          keycloak:
+            domain:
+              name: keycloak
+            identity_provider:
+              remote_ids:
+                - "https://keycloak.it.just.works/auth/realms/iam"
+              id: keycloak
+              domain_id: keycloak
+            mapping:
+              id: "keycloak_mapping"
+              rules:
+                - local:
+                  - user:
+                      email: '{1}'
+                      name: '{0}'
+                  - domain:
+                      name: Default
+                    groups: '{2}'
+                  remote:
+                  - type: OIDC-iam_username
+                  - type: OIDC-email
+                  - type: OIDC-iam_roles
+
+            protocol:
+              mapped:
+                idp_id: keycloak
+                mapping_id: "keycloak_mapping"
+          okta:
+            domain:
+              name: okta
+            identity_provider:
+              remote_ids:
+                - "https://dev-xxxx.okta.com/oauth2/default"
+              id: okta
+              domain_id: okta
+            mapping:
+              id: "okta_mapping"
+              rules:
+                - local:
+                  - user:
+                      email: '{1}'
+                      name: '{0}'
+                  - domain:
+                      name: Default
+                    groups: '{2}'
+                  remote:
+                  - type: OIDC-iam_username
+                  - type: OIDC-email
+                  - type: OIDC-iam_roles
+
+            protocol:
+              mapped:
+                idp_id: okta
+                mapping_id: "okta_mapping"
+        federation:
+          openid:
+            enabled: true
+            providers:
+              keycloak:
+                description: Keycloak provider
+                enabled: true
+                issuer: https://keycloak.it.just.works/auth/realms/iam
+                mapping:
+                - local:
+                  - user:
+                      email: '{1}'
+                      name: '{0}'
+                  - domain:
+                      name: Default
+                    groups: '{2}'
+                  remote:
+                  - type: OIDC-iam_username
+                  - type: OIDC-email
+                  - type: OIDC-iam_roles
+                metadata:
+                  client:
+                    client_id: os
+                  provider:
+                    value_from:
+                      from_url:
+                        url: https://keycloak.it.just.works/auth/realms/iam/.well-known/openid-configuration
+              okta:
+                description: OKTA provider
+                enabled: true
+                issuer: https://dev-xxxx.okta.com/oauth2/default
+                mapping:
+                - local:
+                  - user:
+                      email: '{1}'
+                      name: '{0}'
+                  - domain:
+                      name: Default
+                    groups: '{2}'
+                  remote:
+                  - type: OIDC-iam_username
+                  - type: OIDC-email
+                  - type: OIDC-iam_roles
+                metadata:
+                  client:
+                    client_id: cdid
+                    client_secret: HencsGagyfmQ
+                  provider:
+                    value_from:
+                      from_url:
+                        url: https://dev-xxxx.okta.com/oauth2/default/.well-known/openid-configuration
+
+        ks_domains:
+          domain.with.ldap: {'assignment': {'driver': 'keystone.assignment.backends.sql.Assignment'}, 'identity': {'driver': 'ldap'}, 'ldap': {'chase_referrals': False, 'group_desc_attribute': 'description', 'group_id_attribute': 'cn', 'group_member_attribute': 'member', 'group_name_attribute': 'ou', 'group_objectclass': 'groupOfNames', 'page_size': 0, 'password': 'ar4DtqGDBQ2xEGvw', 'query_scope': 'sub', 'suffix': 'dc=mydomain,dc=com', 'url': 'ldap://ldap01.mydomain.com,ldap://ldap02.mydomain.com', 'user': 'uid=openstack,ou=people,o=mydomain,dc=com', 'user_enabled_attribute': 'enabled', 'user_enabled_default': False, 'user_enabled_invert': True, 'user_enabled_mask': 0, 'user_id_attribute': 'uid', 'user_mail_attribute': 'mail', 'user_name_attribute': 'uid', 'user_objectclass': 'inetOrgPerson'}}
+        logging:
+          logger_keystone:
+            level: INFO
+        keystone:
+          DEFAULT:
+            notification_format: cadf
+          token:
+            expiration: 43200  # 12h
+            allow_expired_window: 172800 # 48h - default in Keystone, but set it explicitly here
+          fernet_tokens:
+            # NOTE(pas-ha) defaults set set above are:
+            # - token expiry 12h
+            # - allow expired window 48h
+            # - rotation once in 12h (jobs:fernet_rotate:cron)
+            # since we do enable service auth (in e.g. Cinder and Nova) by default,
+            # we need to account for allow expired window for max_active_keys
+            # max_active_keys = 2 + (token_expiration + allow_expired_window) / rotation_frequency
+            max_active_keys: 7
+          cache:
+            backend: oslo_cache.memcache_pool
+          oslo_messaging_notifications:
+            topics: notifications,stacklight_notifications
+          oslo_policy:
+          # NOTE: pin enforce defaults as this will affect customers, API.
+          # https://mirantis.jira.com/browse/PRODX-24123
+            enforce_new_defaults: false
+            enforce_scope: false
+          identity:
+            driver: sql
+            default_domain_id: default
+            domain_specific_drivers_enabled: True
+            domain_config_dir: /etc/keystonedomains
+          federation:
+            # TODO: move this logic to keystone helm chart
+            trusted_dashboard:
+              type: multistring
+              values:
+                - "https://horizon.it.just.works/auth/websso/"
+                - "https://skyline.it.just.works/api/openstack/skyline/api/v1/websso"
+            remote_id_attribute: HTTP_OIDC_ISS
+          mapped:
+            remote_id_attribute: HTTP_OIDC_ISS
+          auth:
+            methods: password,token,mapped,application_credential
+        wsgi_keystone: |
+          {{- $portInt := tuple "identity" "internal" "api" $ | include "helm-toolkit.endpoints.endpoint_port_lookup" }}
+          {{- $keystoneHost := tuple "identity" "public" . | include "helm-toolkit.endpoints.hostname_fqdn_endpoint_lookup" }}
+          {{- $keystoneProtocol := tuple "identity" "public" "api" . | include "helm-toolkit.endpoints.keystone_endpoint_scheme_lookup" }}
+          Listen 0.0.0.0:{{ $portInt }}
+          LogFormat "%h %l %u %t \"%r\" %>s %b %D \"%{Referer}i\" \"%{User-Agent}i\"" combined
+          LogFormat "%{X-Forwarded-For}i %l %u %t \"%r\" %>s %b %D \"%{Referer}i\" \"%{User-Agent}i\"" proxy
+          SetEnvIf X-Forwarded-For "^.*\..*\..*\..*" forwarded
+          CustomLog /dev/stdout combined env=!forwarded
+          CustomLog /dev/stdout proxy env=forwarded
+          <VirtualHost *:{{ $portInt }}>
+              KeepAliveTimeout 75
+              WSGIDaemonProcess keystone-public processes=8 threads=1 user=keystone group=keystone display-name=%{GROUP}
+              WSGIProcessGroup keystone-public
+              WSGIScriptAlias / /var/www/cgi-bin/keystone/keystone-wsgi-public
+              WSGIApplicationGroup %{GLOBAL}
+              WSGIPassAuthorization On
+              ServerSignature Off
+              LimitRequestFieldSize 16380
+              TraceEnable Off
+              <IfVersion >= 2.4>
+                 ErrorLogFormat "%{cu}t %M"
+              </IfVersion>
+              ErrorLog /dev/stdout
+              SetEnvIf X-Forwarded-For "^.*\..*\..*\..*" forwarded proxy env=forwarded
+
+              <Location /v3/auth/OS-FEDERATION/websso/mapped>
+                  AuthType openid-connect
+                  Require valid-user
+                  LogLevel debug
+              </Location>
+              # TODO(vsaienko): change redirect URI to match with this
+              <Location /v3/auth/OS-FEDERATION/identity_providers/>
+                  AuthType openid-connect
+                  Require valid-user
+                  LogLevel debug
+              </Location>
+              <Location /v3/OS-FEDERATION/identity_providers/keycloak/protocols/mapped/auth>
+                  AuthType oauth20
+                  Require valid-user
+                  LogLevel debug
+              </Location>
+              <Location /v3/auth/OS-FEDERATION/identity_providers/keycloak/protocols/mapped/websso>
+                  AuthType openid-connect
+                  Require valid-user
+                  LogLevel debug
+              </Location>
+              <Location /v3/OS-FEDERATION/identity_providers/okta/protocols/mapped/auth>
+                  AuthType oauth20
+                  Require valid-user
+                  LogLevel debug
+              </Location>
+              <Location /v3/auth/OS-FEDERATION/identity_providers/okta/protocols/mapped/websso>
+                  AuthType openid-connect
+                  Require valid-user
+                  LogLevel debug
+              </Location>
+              </VirtualHost>
+      manifests:
+        network_policy: False
+        job_credential_cleanup: false
+        job_federations_create: true
+        job_rabbit_init: false
+        secret_ca_bundle: true
+      endpoints:
+        cluster_domain_suffix: cluster.local
+        oslo_messaging:
+          auth:
+            admin:
+              username: rabbitmq
+              password: 2tnAuP0j9MsgaVHErehZkC5HCK3ZxYLr
+            guest:
+              username: guest
+              password: 7TnAuP0dKMsgaVHErehZkC5HCK3ZxOi4
+            user:
+              username: rabbitmq
+              password: 2tnAuP0j9MsgaVHErehZkC5HCK3ZxYLr
+            keystone:
+              username: keystoneeYwYK03G
+              password: i1LUJuYCIEeUdpKbztpemVvIQhmJ56cn
+          statefulset:
+            replicas: 1
+            name: openstack-rabbitmq-rabbitmq
+          hosts:
+            default: rabbitmq
+          path: /keystone
+        identity:
+          auth:
+            admin:
+              region_name: RegionOne
+              username: admin
+              password: ZUqTyP2XwsgEGKZ7qNhhecYyq9NLkGE6
+              project_name: admin
+              user_domain_name: default
+              project_domain_name: default
+              default_domain_id: default
+            keystone:
+              username: keystonesCHMyIkz
+              password: CZTF3XgNSfbahGGcx0EnjzqTQspr9aPi
+              region_name: RegionOne
+            test:
+              username: testQALi
+              password: lIaVpAA3RiymRzerAWbNYFj5XfSitjcL
+              region_name: RegionOne
+          host_fqdn_override:
+            public:
+              host: keystone.it.just.works
+              tls:
+                ca: |
+                  TEST CA
+                  RGW CRT
+                crt: |
+                  TEST CRT
+                key: |
+                  TEST KEY
+          hosts:
+            admin:
+              host: keystone-api
+            default: keystone
+            internal: keystone-api
+            public:
+              host: keystone
+              tls:
+                ca: |
+                  TEST CA
+                  RGW CRT
+                crt: |
+                  TEST CRT
+                key: |
+                  TEST KEY
+          port:
+            api:
+              admin: 5000
+              default: 80
+              internal: 5000
+              public: 443
+          scheme:
+            default: http
+            public: https
+        oslo_cache:
+          statefulset:
+            name: openstack-memcached-memcached
+            replicas: 3
+        oslo_db:
+          auth:
+            admin:
+              username: root
+              password: QACDSM6FBTH2LuXjTuRQ6DXhD8bSgPbn
+            keystone:
+              username: keystonemzhwDmzj
+              password: GW4MBjKLshsGdLI38kKUpR2gm3SQiHFp
+        oslo_messaging_notifications:
+          auth:
+            keystone:
+              password: TzLbvAXVJKzX4klDdVWEuYnWf35hVBTf
+              username: keystonefz7wkYYH
+          host_fqdn_override: {}
+          hosts:
+            default: rabbitmq
+          path: /openstack
+          port:
+            amqp:
+              default: 5672
+            http:
+              default: 15672
+          scheme: rabbit
+          statefulset:
+            name: openstack-rabbitmq-rabbitmq
+            replicas: 1

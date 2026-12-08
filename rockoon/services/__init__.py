@@ -2423,6 +2423,7 @@ class Skyline(OpenStackService, FederationMixin):
             oscp = ceph_api.get_os_ceph_params(secrets.get_secret_data)
             if oscp.rgw and oscp.rgw.internal_cacert:
                 t_args["rgw_internal_cacert"] = oscp.rgw.internal_cacert
+        t_args.update(self.get_federation_args())
 
         return t_args
 
