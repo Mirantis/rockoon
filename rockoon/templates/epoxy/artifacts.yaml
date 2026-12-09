@@ -205,7 +205,7 @@ barbican_db_purge: '{{ images_base_url }}/openstack/barbican:epoxy-noble-2026120
 neutron_bootstrap: '{{ images_base_url }}/openstack/openstack-tools:epoxy-noble-20261207150031'
 cinder_drop_default_volume_type: '{{ images_base_url }}/openstack/openstack-tools:epoxy-noble-20261207150031'
 cinder_create_internal_tenant: '{{ images_base_url }}/openstack/openstack-tools:epoxy-noble-20261207150031'
-descheduler: '{{ images_base_url }}/openstack/extra/descheduler:v0.32.2-amd64-20261207124134'
+descheduler: '{{ images_base_url }}/openstack/extra/descheduler:v0.35.1-amd64-20261209091204'
 ironic_agent_kernel: '{{ binary_base_url }}/openstack/bin/ironic/tinyipa/tinyipa-stable-epoxy-20260725065012.vmlinuz'
 ironic_agent_initramfs: '{{ binary_base_url }}/openstack/bin/ironic/tinyipa/tinyipa-stable-epoxy-20260725065012.gz'
 ironic_agent_kernel_checksum: 04cb17bbf7fbca9aaaa2e1356a936d7c
