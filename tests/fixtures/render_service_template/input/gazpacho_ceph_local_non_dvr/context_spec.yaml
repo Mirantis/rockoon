@@ -1,5 +1,9 @@
 openstack_version: gazpacho
 features:
+  policies:
+    rbac:
+      enforce_new_defaults: true
+      enforce_scope: true
   network_policies:
     enabled: true
   barbican:

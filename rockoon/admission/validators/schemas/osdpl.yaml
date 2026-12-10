@@ -169,6 +169,28 @@ properties:
         type: object
         additionalProperties: false
         properties:
+          rbac:
+            type: object
+            additionalProperties: false
+            properties:
+              enforce_scope:
+                type: boolean
+                description: |
+                  Enforce keystone scope type of an authenticated request (project, domain, system).
+                  Disabled by default for compatibility with previous releases.
+                  default: false
+              enforce_new_defaults:
+                type: boolean
+                description: |
+                  Stop taking into account legacy oslo.policy rules,
+                  commit to 'Secure RBAC' fully as implemented by individual services
+                  (see https://governance.openstack.org/tc/goals/completed/2026.2/consistent-and-secure-rbac.html).
+                  This approach includes automatically created roles admin, member, reader, manager and service,
+                  with strict hierarchical dependency between some of them - admin > manager > member > reader,
+                  and default policies of individual services actively utilizing these roles and their properties.
+                  In particular, with this enabled a regular r/w cloud user MUST have 'member' role in the project.
+                  Disabled by default for compatibility with previous releases.
+                  default: false
           strict_admin:
             type: object
             additionalProperties: false
