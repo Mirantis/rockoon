@@ -40,6 +40,10 @@ spec:
             enforce_scope: true
           service:api:
             enabled_extensions_admin: quotas
+          service:worker:
+            poll_delay: 15
+            poll_retry_interval: 15
+            poll_max_retries: 11
         logging:
           logger_designate:
             level: INFO

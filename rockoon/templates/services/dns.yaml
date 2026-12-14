@@ -84,6 +84,12 @@ spec:
             {%- endif %}
           service:api:
             enabled_extensions_admin: quotas
+          # Poll budget: poll_delay + poll_retry_interval * poll_max_retries = 180
+          # (default is 155 sec). More headroom vs zone-cache-refresh-interval.
+          service:worker:
+            poll_delay: 15
+            poll_retry_interval: 15
+            poll_max_retries: 11
 {%- if cadf_audit.enabled %}
           audit_middleware_notifications:
             driver: {{ cadf_audit_driver }}
@@ -109,7 +115,7 @@ spec:
         powerdns:
           # zone-cache-refresh-interval param must be less then poller total timeout
           # it can be calcalated as poll_delay + poll_retry_interval * poll_max_retries
-          # by default it is 155 seconds. More information in the bug PRODX-30888
+          # (configured to 180 seconds). More information in the bug PRODX-30888
           zone-cache-refresh-interval: 120
       {%- if designate_log_level == 'DEBUG' %}
           loglevel: 5
