@@ -123,7 +123,7 @@ for i in $( seq "$(grep -c ^processor /proc/cpuinfo)" ); do cat /dev/urandom >> 
             timed_out = int(time.time()) - start_time
             if timed_out >= timeout:
                 message = (
-                    f"DRB Config has not be deleted "
+                    f"DRB Config has not been deleted "
                     f"within the required time {timeout}"
                 )
                 LOG.error(message)
@@ -210,9 +210,14 @@ for i in $( seq "$(grep -c ^processor /proc/cpuinfo)" ); do cat /dev/urandom >> 
             time.sleep(200)
             timed_out = int(time.time()) - start_time
             if timed_out >= timeout:
-                message = f"All nodes don't achieve loads less than {CONF.STABLE_NODE_LOAD} or "
-                f"absolute difference between host's load is greater than {CONF.NODE_LOAD_ABS_DIFFERENCE}: "
-                f"Host {first_host} has load {hosts_load[first_host]}."
-                f"Host {second_host} has load {hosts_load[second_host]}."
+                message = (
+                    f"Node loads did not stabilize within {timeout} sec: "
+                    f"expected every node load <= {CONF.STABLE_NODE_LOAD} "
+                    f"and absolute load difference between hosts "
+                    f"<= {CONF.NODE_LOAD_ABS_DIFFERENCE}. "
+                    f"Host {first_host} load: {hosts_load[first_host]}, "
+                    f"host {second_host} load: {hosts_load[second_host]}, "
+                    f"absolute difference: {abs_load_diff}."
+                )
                 LOG.error(message)
                 raise TimeoutError(message)
