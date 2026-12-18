@@ -221,7 +221,7 @@ manila_share: '{{ images_base_url }}/openstack/manila:epoxy-noble-20261214165706
 manila-uuids-init: '{{ images_base_url }}/openstack/openstack-tools:epoxy-noble-20261214165706'
 manila_share_daemonset: '{{ images_base_url }}/openstack/manila:epoxy-noble-20261214165706'
 manila_db_purge: '{{ images_base_url }}/openstack/manila:epoxy-noble-20261214165706'
-requirements: '{{ images_base_url }}/openstack/requirements:epoxy-noble-20261214165706'
+requirements: '{{ images_base_url }}/openstack/requirements:epoxy-noble-20261218135606'
 designate_pool_manage: '{{ images_base_url }}/openstack/designate:epoxy-noble-20261214165706'
 designate_pool_manage_hash: '{{ images_base_url }}/openstack/openstack-tools:epoxy-noble-20261214165706'
 ingress_init_config: '{{ images_base_url }}/openstack/openstack-tools:epoxy-noble-20261214165706'
