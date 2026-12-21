@@ -16,6 +16,7 @@ class Image(base_section.BaseSection):
         "disk_formats",
         "endpoint_type",
         "http_image",
+        "http_qcow2_image",
         "region",
     ]
 
@@ -52,6 +53,10 @@ class Image(base_section.BaseSection):
                 image["source_url"], os.environ["NODE_IP"]
             )
             return url
+
+    @property
+    def http_qcow2_image(self):
+        return self.http_image
 
     @property
     def region(self):
