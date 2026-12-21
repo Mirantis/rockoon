@@ -15,6 +15,7 @@ spec:
             interface_type: internal
             keystone_url: https://keystone.it.just.works/v3
             sso_enabled: true
+            sso_logout_redirect: true
             sso_protocols:
               - mapped
             sso_region: RegionOne
