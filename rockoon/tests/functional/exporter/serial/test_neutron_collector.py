@@ -50,7 +50,7 @@ class NeutronCollectorSerialFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceStatus.disabled,
-            f"Status of neutron agent in exporter's metrics hasn't changed",
+            "Status of neutron agent in exporter's metrics hasn't changed",
         )
 
         self.ocm.network_ensure_agent_enabled(self.network_svc)
@@ -68,5 +68,5 @@ class NeutronCollectorSerialFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceStatus.enabled,
-            f"Status of neutron agent in exporter's metrics hasn't changed",
+            "Status of neutron agent in exporter's metrics hasn't changed",
         )

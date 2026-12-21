@@ -140,7 +140,7 @@ def main():
 
     osdplsecret = kube.OpenStackDeploymentSecret(args.name, namespace)
     if not osdplsecret.exists():
-        LOG.info(f"The OpenStackDeploymentSecret does not exists.")
+        LOG.info("The OpenStackDeploymentSecret does not exists.")
     else:
         osdplsecret.reload()
         objs.append(osdplsecret.obj)

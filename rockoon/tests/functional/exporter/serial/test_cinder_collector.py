@@ -83,7 +83,7 @@ class CinderServiceCollectorFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceStatus.disabled,
-            f"Status of cinder service in exporter's metrics hasn't changed",
+            "Status of cinder service in exporter's metrics hasn't changed",
         )
         self.ocm.volume_ensure_service_enabled(
             host=self.cinder_svc_data["host"],
@@ -104,5 +104,5 @@ class CinderServiceCollectorFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceStatus.enabled,
-            f"Status of cinder service in exporter's metrics hasn't changed",
+            "Status of cinder service in exporter's metrics hasn't changed",
         )

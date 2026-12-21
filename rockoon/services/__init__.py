@@ -403,7 +403,7 @@ class Redis(Service, MaintenanceApiMixin):
         # TODO(vsaienko): remove in 25.2 release
         helm_manager = helm.HelmManager(namespace=self.namespace)
         if helm_manager.exist("os-redis-operator"):
-            LOG.info(f"Purging os-redis-operator helm release")
+            LOG.info("Purging os-redis-operator helm release")
             helm_manager.delete("os-redis-operator")
         redis_failover = kube.find(
             kube.RedisFailover,
@@ -439,7 +439,7 @@ class Redis(Service, MaintenanceApiMixin):
                 "spec"
             ]["sentinel"]["image"]
             if not rfs_deployment.image_applied(new_image):
-                LOG.info(f"Redis sentinel image is changed.")
+                LOG.info("Redis sentinel image is changed.")
                 operator_deployment = kube.find(
                     kube.Deployment,
                     "openstack-redis-operator",
@@ -899,7 +899,7 @@ class Cinder(OpenStackServiceWithCeph, MaintenanceApiMixin):
                     disabled_reason=openstack_utils.VOLUME_SERVICE_DISABLED_REASON,
                 )
             else:
-                LOG.info(f"Did not found block storage services on the host.")
+                LOG.info("Did not found block storage services on the host.")
         except exceptions.SDKException as e:
             nwl = maintenance.NodeWorkloadLock.get_by_node(node.name)
             LOG.error(f"Cannot execute openstack commands, error: {e}")
@@ -932,7 +932,7 @@ class Cinder(OpenStackServiceWithCeph, MaintenanceApiMixin):
                         binary="cinder-volume",
                     )
             else:
-                LOG.info(f"Did not found block storage services on the host.")
+                LOG.info("Did not found block storage services on the host.")
         except exceptions.SDKException as e:
             nwl = maintenance.NodeWorkloadLock.get_by_node(node.name)
             LOG.error(f"Cannot execute openstack commands, error: {e}")
@@ -2259,7 +2259,7 @@ class Placement(OpenStackService):
                 # NOTE(mkarpin): db sync job should be cleaned up after upgrade and before apply
                 # because placement_db_nova_migrate_placement job is in dynamic dependencies
                 # for db sync job, during apply it will be removed
-                LOG.info(f"Cleaning up database migration jobs")
+                LOG.info("Cleaning up database migration jobs")
                 self.get_child_object("Job", "placement-db-sync").purge()
                 # Recreate placement-db-sync without nova_migrate_placement dependency
                 kwargs.pop("helmobj_overrides")

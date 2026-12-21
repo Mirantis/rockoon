@@ -68,7 +68,7 @@ class GlanceValidator(base.BaseValidator):
             elif opts.get("default", False):
                 raise exception.OsDplValidationFailed(
                     "Malformed OpenStackDeployment spec, only one glance backend"
-                    f"might be configured as default."
+                    "might be configured as default."
                 )
         if is_default_seen is False:
             raise exception.OsDplValidationFailed(

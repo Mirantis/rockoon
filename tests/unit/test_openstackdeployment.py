@@ -66,7 +66,7 @@ def test_mariadb_phy_restore_denied_handling_on_update():
     old["spec"]["features"]["foo"] = "bar"
     with pytest.raises(
         kopf.PermanentError,
-        match=f"Mariadb restore job should be disabled before doing other changes, handling is not allowed",
+        match="Mariadb restore job should be disabled before doing other changes, handling is not allowed",
     ):
         osdpl.check_handling_allowed(old, new, event)
 
@@ -92,7 +92,7 @@ def test_config_mariadb_phy_restore_denied_handling_on_update():
     ]["backup_name"] = "test_back"
     with pytest.raises(
         kopf.PermanentError,
-        match=f"Mariadb restore job should be disabled before doing other changes, handling is not allowed",
+        match="Mariadb restore job should be disabled before doing other changes, handling is not allowed",
     ):
         osdpl.check_handling_allowed(old, new, event)
 
@@ -104,7 +104,7 @@ def test_mariadb_phy_restore_denied_handling_on_resume():
     old = copy.deepcopy(new)
     with pytest.raises(
         kopf.PermanentError,
-        match=f"Resume is blocked due to Mariadb restore job enabled",
+        match="Resume is blocked due to Mariadb restore job enabled",
     ):
         osdpl.check_handling_allowed(old, new, event)
 

@@ -92,7 +92,7 @@ class CertificatesShell(base.OsctlShell):
         )
 
         if args.wait is True:
-            LOG.info(f"Waiting rotation changes are applied")
+            LOG.info("Waiting rotation changes are applied")
             osdplst = osdplstatus.OpenStackDeploymentStatus(
                 args.osdpl, args.namespace
             )
@@ -103,7 +103,7 @@ class CertificatesShell(base.OsctlShell):
                 time.sleep(10)
             while True:
                 if osdplst.get_osdpl_status() == osdplstatus.APPLIED:
-                    LOG.info(f"Waiting openstack services are healthy.")
+                    LOG.info("Waiting openstack services are healthy.")
                     health.wait_services_healthy(
                         osdpl.mspec, osdplst, child_view
                     )

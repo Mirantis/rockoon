@@ -598,7 +598,7 @@ class MaintenanceApiMixin:
     def process_nmr(self, node, nmr):
         self.remove_node_from_scheduling(node)
         if nmr.is_reboot_possible():
-            LOG.info(f"The reboot is possible, migrating workloads")
+            LOG.info("The reboot is possible, migrating workloads")
             self.prepare_node_for_reboot(node)
 
     def delete_nmr(self, node, nmr):
