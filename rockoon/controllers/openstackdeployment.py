@@ -42,7 +42,7 @@ def get_os_services_for_upgrade(enabled_services):
 
 
 def check_handling_allowed(old, new, event):
-    LOG.info(f"Checking whether handling is allowed")
+    LOG.info("Checking whether handling is allowed")
 
     new_values = (
         new.get("spec", {})
@@ -58,11 +58,11 @@ def check_handling_allowed(old, new, event):
     if new_enabled:
         if event == "create":
             raise kopf.PermanentError(
-                f"Mariadb restore cannot be enabled during Openstack deployment create"
+                "Mariadb restore cannot be enabled during Openstack deployment create"
             )
         elif event == "resume":
             raise kopf.PermanentError(
-                f"Resume is blocked due to Mariadb restore job enabled"
+                "Resume is blocked due to Mariadb restore job enabled"
             )
         else:
             old_values = (
@@ -77,7 +77,7 @@ def check_handling_allowed(old, new, event):
             )
             if old_enabled:
                 raise kopf.PermanentError(
-                    f"Mariadb restore job should be disabled before doing other changes, handling is not allowed"
+                    "Mariadb restore job should be disabled before doing other changes, handling is not allowed"
                 )
     LOG.info("Handling is allowed")
 

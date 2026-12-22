@@ -39,7 +39,7 @@ def ident(meta):
 
 
 def set_multi_application_health(osdplst, patch):
-    LOG.debug(f"Set multi application health")
+    LOG.debug("Set multi application health")
     osdplst.set_osdpl_health(patch)
 
 

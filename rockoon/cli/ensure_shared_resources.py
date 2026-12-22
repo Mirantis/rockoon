@@ -30,7 +30,7 @@ def main():
                     f"Handling resorce document {document} from file: {resource_file}"
                 )
                 if "kind" not in document.keys():
-                    LOG.info(f"Skipping document, doesn't have kind")
+                    LOG.info("Skipping document, doesn't have kind")
                     continue
                 obj = kube.object_factory(
                     kube_api, document["apiVersion"], document["kind"]

@@ -92,7 +92,7 @@ class TestNodeMaintenanceMigrationModes(
 
         # Check instances not migrated
         self.logger.info(
-            f"Check that instances are still running on old computes host."
+            "Check that instances are still running on old computes host."
         )
         for srv in self.servers:
             srv_host = self.ocm.oc.get_server(srv.id)["compute_host"]
@@ -133,7 +133,7 @@ class TestNodeMaintenanceMigrationModes(
 
         # Check instances not migrated
         self.logger.info(
-            f"Check that instances are still running on old computes host."
+            "Check that instances are still running on old computes host."
         )
         for srv in self.servers:
             srv_host = self.ocm.oc.get_server(srv.id)["compute_host"]
@@ -171,7 +171,7 @@ class TestNodeMaintenanceMigrationModes(
 
         # Check instances not migrated
         self.logger.info(
-            f"Check that instances are still running on old computes host."
+            "Check that instances are still running on old computes host."
         )
         for srv in self.servers:
             srv_host = self.ocm.oc.get_server(srv.id)["compute_host"]
@@ -217,7 +217,7 @@ class TestNodeMaintenanceMigrationModes(
 
         # Check instances not migrated
         self.logger.info(
-            f"Check that instances are still running on old computes host."
+            "Check that instances are still running on old computes host."
         )
         for srv in self.servers:
             srv_host = self.ocm.oc.get_server(srv.id)["compute_host"]
@@ -265,7 +265,7 @@ class TestNodeMaintenanceMigrationModes(
 
         # Check instances not migrated
         self.logger.info(
-            f"Check that instances are still running on old computes host."
+            "Check that instances are still running on old computes host."
         )
         for srv in self.servers:
             srv_host = self.ocm.oc.get_server(srv.id)["compute_host"]

@@ -1514,7 +1514,7 @@ def migrate_dataplane(script_args):
         )
     except Exception as e:
         LOG.error(
-            f"Failed Pre-migration check, fix issues and rerun migrate_dataplane stage"
+            "Failed Pre-migration check, fix issues and rerun migrate_dataplane stage"
         )
         raise e
     LOG.info("Pre-migration check: Ovs db connectivity check completed")
@@ -1890,7 +1890,7 @@ def do_full_db_backup():
         .get("enabled", False)
     )
     if not backup_enabled:
-        LOG.warning(f"Backup database in disabled state")
+        LOG.warning("Backup database in disabled state")
         return
     cronjob = kube.find(
         kube.CronJob, backup_cj_name, settings.OSCTL_OS_DEPLOYMENT_NAMESPACE
@@ -1899,7 +1899,7 @@ def do_full_db_backup():
         LOG.warning(f"Cronjob {backup_cj_name} in suspended state")
         return
     cronjob.run(wait_completion=True, timeout=MARIADB_FULL_BACKUP_TIMEOUT)
-    LOG.info(f"Database backup is completed")
+    LOG.info("Database backup is completed")
 
 
 def do_neutron_db_backup():

@@ -27,12 +27,12 @@ class StacklightSecretFunctionalTestCase(base.BaseFunctionalTestCase):
         self.assertEqual(
             cloudprober_enabled,
             self.conf_json["exporters"]["cloudprober"]["enabled"],
-            f"Cloudprober stacklight exporter configuration is not correct.",
+            "Cloudprober stacklight exporter configuration is not correct.",
         )
 
     def test_portprober(self):
         self.assertEqual(
             self.neutron_portprober_enabled,
             self.conf_json["exporters"]["portprober"]["enabled"],
-            f"Portprober stacklight exporter configuration is not correct.",
+            "Portprober stacklight exporter configuration is not correct.",
         )

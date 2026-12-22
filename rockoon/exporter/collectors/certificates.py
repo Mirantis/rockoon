@@ -88,7 +88,8 @@ class OsdplCertsMetricCollector(base.BaseMetricsCollector):
             cert_content = secret.obj["data"].get(data["key_name"])
             if not cert_content:
                 LOG.error(
-                    f"Specified data['key_name'] not found in secret data['name']"
+                    f"Specified key name {data['key_name']} for {identifier} "
+                    f"not found in secret {data['name']}"
                 )
             cert_content = base64.b64decode(cert_content)
             cert = x509.load_pem_x509_certificate(

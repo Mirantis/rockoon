@@ -874,7 +874,7 @@ class SSHSecret(Secret):
 class NgsSSHSecret:
     def __init__(self, namespace):
         self.namespace = namespace
-        self.secret_name = f"ngs-ssh-keys"
+        self.secret_name = "ngs-ssh-keys"
 
     def save(self, secret) -> None:
         for key in secret.keys():

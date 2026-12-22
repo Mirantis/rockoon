@@ -44,7 +44,7 @@ class OsdplMetricsCollector(object):
         self.initialized = False
 
     def init_tasks_status_tread(self):
-        LOG.info(f"Starting tasks status thread.")
+        LOG.info("Starting tasks status thread.")
         future = Thread(target=self.watch_for_tasks, daemon=True)
         future.start()
         self.status_future = future

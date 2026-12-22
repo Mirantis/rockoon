@@ -54,7 +54,7 @@ class NovaCollectorSerialFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceStatus.disabled,
-            f"Status of nova service in exporter's metrics hasn't changed",
+            "Status of nova service in exporter's metrics hasn't changed",
         )
 
         self.ocm.compute_ensure_service_enabled(self.compute_svc)
@@ -72,7 +72,7 @@ class NovaCollectorSerialFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceStatus.enabled,
-            f"Status of nova service in exporter's metrics hasn't changed",
+            "Status of nova service in exporter's metrics hasn't changed",
         )
 
     def test_service_state_up_down(self):
@@ -96,7 +96,7 @@ class NovaCollectorSerialFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceState.down,
-            f"State of nova service in exporter's metrics hasn't changed",
+            "State of nova service in exporter's metrics hasn't changed",
         )
 
         self.ocm.compute_ensure_service_force_down(self.compute_svc, False)
@@ -114,5 +114,5 @@ class NovaCollectorSerialFunctionalTestCase(
         self.assertEqual(
             service_samples[0].value,
             ServiceState.up,
-            f"State of nova service in exporter's metrics hasn't changed",
+            "State of nova service in exporter's metrics hasn't changed",
         )
