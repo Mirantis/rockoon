@@ -201,10 +201,10 @@ neutron_bootstrap: '{{ images_base_url }}/openstack/openstack-tools:gazpacho-nob
 cinder_drop_default_volume_type: '{{ images_base_url }}/openstack/openstack-tools:gazpacho-noble-20261221060024'
 cinder_create_internal_tenant: '{{ images_base_url }}/openstack/openstack-tools:gazpacho-noble-20261221060024'
 descheduler: '{{ images_base_url }}/openstack/extra/descheduler:v0.35.1-amd64-20261221060705'
-ironic_agent_kernel: '{{ binary_base_url }}/openstack/bin/ironic/ipa/ipa-noble-stable-gazpacho-20261208061910.vmlinuz'
-ironic_agent_initramfs: '{{ binary_base_url }}/openstack/bin/ironic/ipa/ipa-noble-stable-gazpacho-20261208061910.gz'
-ironic_agent_kernel_checksum: eb3af829d5539a760961aa605d5bff50
-ironic_agent_initramfs_checksum: 857fb803d98eb0e488068a3334d0c992
+ironic_agent_kernel: '{{ binary_base_url }}/openstack/bin/ironic/ipa/ipa-noble-stable-gazpacho-20261225061912.vmlinuz'
+ironic_agent_initramfs: '{{ binary_base_url }}/openstack/bin/ironic/ipa/ipa-noble-stable-gazpacho-20261225061912.gz'
+ironic_agent_kernel_checksum: fd63db2f0a5911837fa98370e988069f
+ironic_agent_initramfs_checksum: 2e4f1a7cc8987eafbb5d40028cc5d325
 ironic_update_nodes_metadata: '{{ images_base_url }}/openstack/openstack-tools:gazpacho-noble-20261221060024'
 ironic_pxe_http: '{{ images_base_url }}/openstack/extra/nginx:1.31.9-20261221062759'
 ingress_tls_proxy: '{{ images_base_url }}/openstack/tls-proxy:noble-fips-1.2.0.dev13'
