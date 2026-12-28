@@ -119,3 +119,20 @@ spec:
 {%- else %}
             sso_enabled: false
 {%- endif %}
+#NOTE (okononenko) According to https://mirantis.jira.com/jira/browse/PRODX-70012
+            service_mapping:
+              baremetal: ironic
+              volumev3: cinder
+              compute: nova
+              dns: designate
+              identity: keystone
+              image: glance
+              instance-ha: masakari
+              key-manager: barbican
+              load-balancer: octavia
+              network: neutron
+              object-store: swift
+              orchestration: heat
+              placement: placement
+              rating: cloudkitty
+              sharev2: manilav2
