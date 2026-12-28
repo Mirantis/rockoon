@@ -321,9 +321,18 @@ class FederationMixin:
                 federation_openid["oidc"].get("OIDCRedirectURLsAllowed")
                 is None
             ):
-                federation_openid["oidc"][
-                    "OIDCRedirectURLsAllowed"
-                ] = f"^https://horizon.{self.mspec['public_domain_name']}/auth/logout$"
+                allowed_redirects = []
+                if self.is_service_enabled("dashboard"):
+                    allowed_redirects.append(
+                        f"^https://horizon.{self.mspec['public_domain_name']}/auth/logout$"
+                    )
+                if self.is_service_enabled("skyline"):
+                    allowed_redirects.append(
+                        f"^https://skyline.{self.mspec['public_domain_name']}/auth/login$"
+                    )
+                federation_openid["oidc"]["OIDCRedirectURLsAllowed"] = (
+                    " ".join(allowed_redirects)
+                )
 
         _normalize_oidc_value(federation_openid["oidc"])
 
