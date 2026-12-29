@@ -19,6 +19,22 @@ spec:
             sso_protocols:
               - mapped
             sso_region: RegionOne
+            service_mapping:
+              baremetal: ironic
+              volumev3: cinder
+              compute: nova
+              dns: designate
+              identity: keystone
+              image: glance
+              instance-ha: masakari
+              key-manager: barbican
+              load-balancer: octavia
+              network: neutron
+              object-store: swift
+              orchestration: heat
+              placement: placement
+              rating: cloudkitty
+              sharev2: manilav2
       network:
         skyline:
           http_route:
